@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap-demo
+data:
+  course: kubernetes
+  trainer: SivaKumar
+  duration: 15hrs
+  
+    
