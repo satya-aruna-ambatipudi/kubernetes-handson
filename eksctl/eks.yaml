@@ -9,4 +9,6 @@ managedNodeGroups:
     instanceTypes:
     - c7i-flex.large
     - m7i-flex.large
-    desiredCapacity: 2
+    minSize: 1
+    maxSize: 2
+    desiredCapacity: 1
