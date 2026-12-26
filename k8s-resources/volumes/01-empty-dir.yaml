@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  namespace: roboshop
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.26
+    ports:
+    - containerPort: 80
+    # Mounts the storage at container level
+    volumeMounts:
+    - name: nginx-logs
+      mountPath: /var/log/nginx
+  - name: almalinux
+    image: almalinux:9
+    command: ["sleep", "10000"]
+    volumeMounts:
+    - name: nginx-logs
+      path: /mnt/nginx-logs
+  # Adds storage at th pod level  
+  volumes:
+  - name: nginx-logs
+    emptyDir:
+      sizeLimit: 100Mi
