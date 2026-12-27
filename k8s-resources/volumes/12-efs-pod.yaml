@@ -9,7 +9,7 @@ spec:
     image: nginx
   volumeMounts:
   - name: efs-static-data
-    mountPath: /var/log/nginx
+      mountPath: /var/log/nginx
 volumes:
 - name: efs-static-data
   persistentVolumeClaim:
