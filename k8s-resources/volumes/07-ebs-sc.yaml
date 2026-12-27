@@ -1,7 +1,7 @@
 apiVersion: storage.k8s.io/v1
-kind: storageClass
+kind: StorageClass
 metadata:
-  name: roboshop-dev 
+  name: roboshop-dev
 provisioner: ebs.csi.aws.com
 reclaimPolicy: Retain
 volumeBindingMode: WaitForFirstConsumer
