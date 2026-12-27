@@ -35,7 +35,7 @@ spec:
             memory: 200Mi
         volumeMounts:
         - name: varlog
-          mountPath: /var/log
+          mountPath: /mnt/host_logs
           readOnly: true
       # it may be desirable to set a high priority class to ensure that a DaemonSet Pod
       # preempts running Pods
