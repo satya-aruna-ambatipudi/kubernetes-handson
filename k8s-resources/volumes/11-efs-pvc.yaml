@@ -4,7 +4,8 @@ metadata:
   name: efs-static
   namespace: roboshop
 spec:
-  accessModes: ReadWriteMany
+  accessModes: 
+  - ReadWriteMany
   storageClassName: ""
   resources:
     requests:
