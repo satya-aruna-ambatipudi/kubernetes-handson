@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  containers: 
+  - name: mongodb
+    image: satyaaruna/mongodb:1.0.0
+    # Mount volumes at container level
+    volumeMounts:
+    - name: mongodb-data
+      mountPath: /data
+
+  # Define Volumes at Pod level
+  volumes:
+  - name: mongodb-data
+    persistentVolumeClaim:
+      claimName: mongodb
+
