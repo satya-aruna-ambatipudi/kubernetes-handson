@@ -11,15 +11,8 @@ spec:
     - name: node-logs
       mountPath: /host-logs
       readOnly: true
-    - name: node-root
-      mountPath: /host-root
-      readOnly: true
   volumes:
   - name: node-logs
     hostPath:
       path: /var/log
-      type: Directory
-  - name: node-root
-    hostPath:
-      path: /
       type: Directory
