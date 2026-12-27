@@ -33,6 +33,7 @@ kind: Service
 metadata:
   name: service-demo
 spec:
+  clusterIP: None # headless service
   selector:
     project: roboshop
     component: frontend
