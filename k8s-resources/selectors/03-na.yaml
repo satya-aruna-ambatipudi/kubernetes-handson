@@ -12,7 +12,7 @@ spec:
             operator: In 
             values:
             - us-east-1b
-            - us-east-1d
+            - us-east-1a
   containers:
   - name: nginx
     image: nginx
