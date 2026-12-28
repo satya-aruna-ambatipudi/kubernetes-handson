@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod 
+metadata:
+  name: na-1
+spec: 
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 1
+        preference:
+          matchExpressions:
+          - key: project
+            operator: In 
+            values:
+            - amazon
+            - expense
+      - weight: 10
+        preference:
+          matchExpressions:
+          - key: gpu
+            operator: In 
+            values:
+            - true
+            - "yes"
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: topology.kubernetes.io/zone
+            operator: In 
+            values:
+            - us-east-1c
+            - us-east-1d
+  containers:
+  - name: nginx
+    image: nginx
+    ports:
+    - containerPort: 80
