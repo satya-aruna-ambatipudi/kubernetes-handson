@@ -20,7 +20,7 @@ spec:
           - key: gpu
             operator: In 
             values:
-            - true
+            - "true"
             - "yes"
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
