@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Pod 
 metadata:
-  name: node-affinity
+  name: na-1
 spec: 
   affinity:
     nodeAffinity:
