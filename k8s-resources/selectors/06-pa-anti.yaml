@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database
+  labels:
+    project: roboshop
+    tier: db
+spec:
+  replicas: 2
+  # labels used to select pods
+  selector:
+    matchLabels:
+      project: roboshop
+      tier: db
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        tier: db
+    spec:
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: tier
+                operator: In
+                values:
+                - backend
+            topologyKey: topology.kubernetes.io/zone
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: tier
+                operator: In
+                values:
+                - db
+            topologyKey: topology.kubernetes.io/zone
+      containers:
+      - name: nginx
+        image: nginx:1.24
+        ports:
+        - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels:
+    project: roboshop
+    tier: backend
+spec:
+  replicas: 2
+  # labels used to select pods
+  selector:
+    matchLabels:
+      project: roboshop
+      tier: backend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        tier: backend
+    spec:
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: tier
+                operator: In
+                values:
+                - db
+            topologyKey: topology.kubernetes.io/zone
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: tier
+                operator: In
+                values:
+                - backend
+            topologyKey: topology.kubernetes.io/zone
+      containers:
+      - name: nginx
+        image: nginx:1.24
+        ports:
+        - containerPort: 80
