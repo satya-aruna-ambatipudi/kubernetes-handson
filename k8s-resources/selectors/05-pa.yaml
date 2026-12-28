@@ -24,11 +24,11 @@ spec:
     podAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
       - labelSelector:
-        matchExpressions:
-        - key: tier
-          operators: In
-          values:
-          - db
+          matchExpressions:
+          - key: tier
+            operators: In
+            values:
+            - db
   containers:
   - name: nginx
     image: nginx
