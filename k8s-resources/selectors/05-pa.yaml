@@ -26,7 +26,7 @@ spec:
       - labelSelector:
           matchExpressions:
           - key: tier
-            operators: In
+            operator: In
             values:
             - db
   containers:
