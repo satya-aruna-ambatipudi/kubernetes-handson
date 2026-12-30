@@ -4,3 +4,4 @@ deployment:
   imageVersion: "1.26"
 service:
   type: ClusterIP
+  
